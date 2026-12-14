@@ -6,7 +6,7 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = ["id", "user", "total_amount", "payment_reference", "shipping_address", "email", "status", "items", "created_at"]
-        extra_kwargs = { "id": {"read_only": True}, "user": {"read_only": True}, "payment_refrence": {"read_only": True}, "status": {"read_only": True}, "total_amount": {"read_only": True} }
+        extra_kwargs = { "id": {"read_only": True}, "status": {"read_only": True}, "total_amount": {"read_only": True} }
 
 
 class OrderItemSerializer(serializers.ModelSerializer):

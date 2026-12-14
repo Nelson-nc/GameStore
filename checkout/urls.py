@@ -5,5 +5,7 @@ from . import views
 urlpatterns = [
     path("", views.PlaceOrder.as_view(), name="place_order"),
     path("gen_signature/<str:order_id>", views.GenSignature.as_view(), name="gen_signature"),
+    path("details/<str:order_id>", views.OrderDetailView.as_view(), name="order_detail"),
     path("checkout/", views.checkoutView, name="checkout"),
+    # path("cancle/<str:order_id>", -, name="cancle-order"),
 ]

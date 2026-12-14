@@ -87,8 +87,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-    "product": 2,
-    "quantity": 100
+    "product": 6,
+    "quantity": 1
 }
 
 ### Update item in Cart
@@ -109,3 +109,51 @@ Authorization: Bearer {{access_token}}
 POST http://localhost:8000/api/cart/clear/ HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+
+### ORDER
+
+### click order
+POST http://localhost:8000/api/order/
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+    "shipping_address": "123 John Street",
+    "email": "johnres@john.res"
+}
+
+### 
+GET http://localhost:8000/api/order/details/9e52475a-7ee0-45f2-8cc1-5f1750a72241
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### during payment
+# @name gen_sig
+POST http://localhost:8000/api/order/gen_signature/9e52475a-7ee0-45f2-8cc1-5f1750a72241
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+    "currency": "USD"
+}
+
+###
+@signature = {{gen_sig.response.body.X-Payment-Signature}}
+
+### validate and checkout
+POST http://localhost:8000/api/order/checkout/
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+X-Payment-Signature: {{signature}}
+
+{
+    "event": "charge.success",
+    "data": {
+        "amount": 659.89,
+        "currency": "USD",
+        "metadata": {
+            "order_id": "9e52475a-7ee0-45f2-8cc1-5f1750a72241"
+        }
+    }
+}
