@@ -10,7 +10,7 @@ class Order(models.Model):
     payment_reference = models.CharField(max_length=100, unique=True, blank=True, null=True)
     shipping_address = models.TextField()
     email = models.CharField(unique=True, blank=True, null=True)
-    status = models.CharField(max_length=20, )
+    status = models.CharField(max_length=20)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

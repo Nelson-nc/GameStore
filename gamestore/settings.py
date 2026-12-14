@@ -119,3 +119,5 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+PAYMENT_SIGNATURE_SECRET = 'jruri838JDN3664^^q8hdlooe39G^?<DO($*N*@kjdfuiwdjjdoowjd'
