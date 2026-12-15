@@ -138,7 +138,7 @@ Authorization: Bearer {{access_token}}
     "currency": "USD"
 }
 
-###
+### h
 @signature = {{gen_sig.response.body.X-Payment-Signature}}
 
 ### validate and checkout
