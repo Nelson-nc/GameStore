@@ -21,23 +21,9 @@ class PublisherSerializer(serializers.ModelSerializer):
 
 
 class ProductSerializer(serializers.ModelSerializer):
-    genres = serializers.SlugRelatedField(
-            many=True,
-            slug_field="name",
-            read_only=True
-    )
-
-    developers = serializers.SlugRelatedField(
-            many=True,
-            slug_field="name",
-            read_only=True
-    )
-
-    publishers = serializers.SlugRelatedField(
-            many=True,
-            slug_field="name",
-            read_only=True
-    )
+    genres = GenreSerializer(many=True, read_only=True)
+    developers = DeveloperSerializer(many=True, read_only=True)
+    publishers = PublisherSerializer(many=True, read_only=True)
 
     class Meta:
         model = Product
