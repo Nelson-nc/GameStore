@@ -24,10 +24,10 @@ class ListProducts(APIView):
         publishers_serializer = PublisherSerializer(publishers, many=True)
 
         data = {
-            "geners": genres_serializer.data,
+            "genres": genres_serializer.data,
             "developers": developers_serializer.data,
             "publishers": publishers_serializer.data,
-            "products": product_serializer.data
+            "products": product_serializer.data,
         }
 
         return Response(data, status=status.HTTP_200_OK)
