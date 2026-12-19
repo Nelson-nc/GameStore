@@ -12,9 +12,25 @@ class ListProducts(APIView):
 
     def get(self, request):
         products = Product.objects.filter(stock__gt=0, **request.query_params.dict())
-        serializer = ProductSerializer(products, many=True)
+        product_serializer = ProductSerializer(products, many=True)
 
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        genres = Genre.objects.all()
+        genres_serializer = GenreSerializer(genres, many=True)
+
+        developers = Developer.objects.all()
+        developers_serializer = DeveloperSerializer(developers, many=True)
+
+        publishers = Publisher.objects.all()
+        publishers_serializer = PublisherSerializer(publishers, many=True)
+
+        data = {
+            "geners": genres_serializer.data,
+            "developers": developers_serializer.data,
+            "publishers": publishers_serializer.data,
+            "products": product_serializer.data
+        }
+
+        return Response(data, status=status.HTTP_200_OK)
 
 
 class GetProduct(APIView):
@@ -27,36 +43,6 @@ class GetProduct(APIView):
             return Response(status=status.HTTP_404_NOT_FOUND)
 
         serializer = ProductSerializer(product)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-
-class ListGenres(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        genres = Genre.objects.all()
-        serializer = GenreSerializer(genres, many=True)
-
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-
-class ListDevelopers(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        developers = Developer.objects.all()
-        serializer = DeveloperSerializer(developers, many=True)
-
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-
-class ListPublishers(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        publishers = Publisher.objects.all()
-        serializer = PublisherSerializer(publishers, many=True)
-
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 
