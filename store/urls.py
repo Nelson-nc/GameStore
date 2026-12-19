@@ -8,4 +8,5 @@ urlpatterns = [
     path("genres/", views.ListGenres.as_view(), name="list_genres"),
     path("publishers/", views.ListPublishers.as_view(), name="list_publishers"),
     path("developers/", views.ListDevelopers.as_view(), name="list_developers"),
+    path("review/", views.ReviewProduct.as_view(), name="review_product"),
 ]

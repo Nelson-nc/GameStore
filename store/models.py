@@ -1,4 +1,7 @@
 from django.db import models
+from decimal import Decimal
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.conf import settings
 
 
 class Publisher(models.Model):
@@ -52,3 +55,21 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Review(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reviews")
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="reviews")
+    comment = models.TextField()
+    rating = models.DecimalField(max_digits=2, decimal_places=1, validators=[
+        MinValueValidator(Decimal('0.0')),
+        MaxValueValidator(Decimal('5.0'))
+    ])
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(rating__gte=Decimal('0.0')) & models.Q(rating__lte=Decimal('5.0')),
+                name='rating_range_0_to_5'
+            )
+        ]

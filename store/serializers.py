@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Product, Publisher, Genre, Developer
+from .models import Product, Publisher, Genre, Developer, Review
 
 
 class GenreSerializer(serializers.ModelSerializer):
@@ -20,11 +20,18 @@ class PublisherSerializer(serializers.ModelSerializer):
         fields = ["id", "name", "slug", "get_products_count"]
 
 
+class ReviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Review
+        fields = "__all__"
+
+
 class ProductSerializer(serializers.ModelSerializer):
     genres = GenreSerializer(many=True, read_only=True)
     developers = DeveloperSerializer(many=True, read_only=True)
     publishers = PublisherSerializer(many=True, read_only=True)
+    reviews = ReviewSerializer(many=True, read_only=True)
 
     class Meta:
         model = Product
-        fields = ["id", "name", "slug", "price", "stock", "description", "genres", "developers", "publishers"]
+        fields = ["id", "name", "slug", "price", "stock", "description", "genres", "developers", "publishers", "reviews"]
