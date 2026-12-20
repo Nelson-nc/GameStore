@@ -14,20 +14,25 @@ class RegisterView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        if User.objects.filter(username=request.data.get("username")):
-            return Response("Username is already taken", status=status.HTTP_400_BAD_REQUEST)
+        username = request.data.get("username", None)
+        first_name = request.data.get("first_name", None)
+        last_name = request.data.get("last_name", None)
+        email = request.data.get("email", None)
+        password = request.data.get("password", None)
 
-        if User.objects.filter(email=request.data.get("email")):
-            return Response("User with that email already exists", status=status.HTTP_400_BAD_REQUEST)
+        if username is None or first_name is None or last_name is None or email is None or password is None:
+            return Response({"detail": "Please provide a valid body"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if User.objects.filter(username=username):
+            return Response({"detail": "Username is already taken"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if User.objects.filter(email=email):
+            return Response({"detail": "User with that email already exists"}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
             with transaction.atomic():
                 user = User.objects.create_user(
-                    username=request.data.get("username"),
-                    first_name=request.data.get("first_name"),
-                    last_name=request.data.get("last_name"),
-                    email=request.data.get("email"),
-                    password=request.data.get("password")
+                        username=username, first_name=first_name, last_name=last_name, email=email, password=password
                 )
 
                 Cart.objects.create(user=user)

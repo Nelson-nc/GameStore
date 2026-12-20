@@ -21,6 +21,10 @@ class PublisherSerializer(serializers.ModelSerializer):
 
 
 class ReviewSerializer(serializers.ModelSerializer):
+    user = serializers.SlugRelatedField(
+        slug_field="username",
+        read_only=True
+    )
     class Meta:
         model = Review
         fields = "__all__"

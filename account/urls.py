@@ -4,8 +4,8 @@ from . import views
 
 
 urlpatterns = [
-    path("register/", views.RegisterView.as_view(), name="register"),
+    path("auth/register/", views.RegisterView.as_view(), name="register"),
     path("profile/", views.UserProfileView.as_view(), name="profile"),
-    path("token/", TokenObtainPairView.as_view(), name="token_obtain"),
-    path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("auth/token/", TokenObtainPairView.as_view(), name="token_obtain"),
+    path("auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
 ]
