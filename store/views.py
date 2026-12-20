@@ -37,10 +37,10 @@ class GetProduct(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, slug):
-        product = Product.objects.get(slug=slug)
-
-        if product is None:
-            return Response(status=status.HTTP_404_NOT_FOUND)
+        try:
+            product = Product.objects.get(slug=slug)
+        except Product.DoesNotExist as e:
+            return Response({"detail": e}, status=status.HTTP_404_NOT_FOUND)
 
         serializer = ProductSerializer(product)
         return Response(serializer.data, status=status.HTTP_200_OK)
